@@ -21,7 +21,7 @@
                         "customWebpackConfig": {
                             "path": "./webpack.common.js"
                         },
-                        "outputPath": "dist/ssr-angular-app",
+                        "outputPath": "dist/ssr-angular-app/browser",
                         "index": "src/index.html",
                         "polyfills": [
                             "zone.js"
@@ -107,6 +107,59 @@
                             "src/**/*.html"
                         ]
                     }
+                },
+                "server": {
+                  "builder": "@angular-devkit/build-angular:server",
+                  "options": {
+                    "outputPath": "dist/ssr-angular-app/server",
+                    "main": "src/server.ts",
+                    "tsConfig": "tsconfig.server.json",
+                    "inlineStyleLanguage": "scss"
+                  },
+                  "configurations": {
+                    "production": {
+                      "outputHashing": "media"
+                    },
+                    "development": {
+                      "optimization": false,
+                      "sourceMap": true,
+                      "extractLicenses": false
+                    }
+                  },
+                  "defaultConfiguration": "production"
+                },
+                "serve-ssr": {
+                  "builder": "@angular-devkit/build-angular:ssr-dev-server",
+                  "configurations": {
+                    "development": {
+                      "browserTarget": "ssr-angular-app:build:development",
+                      "serverTarget": "ssr-angular-app:server:development"
+                    },
+                    "production": {
+                      "browserTarget": "ssr-angular-app:build:production",
+                      "serverTarget": "ssr-angular-app:server:production"
+                    }
+                  },
+                  "defaultConfiguration": "development"
+                },
+                "prerender": {
+                  "builder": "@angular-devkit/build-angular:prerender",
+                  "options": {
+                    "routes": [
+                      "/"
+                    ]
+                  },
+                  "configurations": {
+                    "production": {
+                      "browserTarget": "ssr-angular-app:build:production",
+                      "serverTarget": "ssr-angular-app:server:production"
+                    },
+                    "development": {
+                      "browserTarget": "ssr-angular-app:build:development",
+                      "serverTarget": "ssr-angular-app:server:development"
+                    }
+                  },
+                  "defaultConfiguration": "production"
                 }
             }
         }
