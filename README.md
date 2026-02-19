@@ -1,4 +1,4 @@
-# no-ssr-angular-app
+# ssr-angular-app
 
 This project was originally generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19, but has been extended to use additional tools and custom configurations via Webpack. This allows for more advanced build customizations and features beyond the standard Angular CLI setup.
 
